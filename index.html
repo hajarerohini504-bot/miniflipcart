@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart - Mini Online Shopping Site for Mobiles, Electronics, Fashion & More</title>
+    <meta name="description" content="Shop online at Flipkart Mini for the best deals on Electronics, Smartphones, Fashion, and Home appliances with fast delivery.">
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="index.html" class="brand-logo">
+                <span class="logo-text">Flipkart</span>
+                <span class="explore-plus">Explore <span class="plus-text">Plus ✦</span></span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search for products, brands and more" onkeyup="filterProducts()">
+                    <button class="search-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+            <!-- Navigation Action Links -->
+            <div class="nav-actions">
+                <button class="login-btn" onclick="openLoginModal()">Login</button>
+                <a href="#seller" class="nav-link">Become a Seller</a>
+                <a href="#more" class="nav-link">More <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                <a href="#cart" class="nav-link" id="cartBtn">
+                    <i class="fa-solid fa-cart-shopping"></i> Cart
+                    <span id="cartCount" class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Categories Bar -->
+    <nav class="categories-bar">
+        <div class="categories-container">
+            <div class="cat-item" onclick="filterByCategory('all')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">🛍️</span>
+                </div>
+                <span class="cat-name">Top Offers</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('mobile')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">📱</span>
+                </div>
+                <span class="cat-name">Mobiles</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('fashion')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">👔</span>
+                </div>
+                <span class="cat-name">Fashion</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('electronics')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">💻</span>
+                </div>
+                <span class="cat-name">Electronics</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('home')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">🛋️</span>
+                </div>
+                <span class="cat-name">Home & Furniture</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('appliances')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">📺</span>
+                </div>
+                <span class="cat-name">Appliances</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('travel')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">✈️</span>
+                </div>
+                <span class="cat-name">Travel</span>
+            </div>
+            <div class="cat-item" onclick="filterByCategory('beauty')">
+                <div class="cat-icon-box">
+                    <span style="font-size: 1.8rem;">🧸</span>
+                </div>
+                <span class="cat-name">Beauty & Toys</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+        <!-- Hero Promotional Banner Slider -->
+        <section class="hero-banner-section">
+            <div class="banner-slider">
+                <!-- Slide 1 -->
+                <div class="banner-slide active">
+                    <div class="slide-info">
+                        <span class="slide-tag">BIG SAVING DAYS</span>
+                        <h2 class="slide-title">Best of Electronics & Gadgets</h2>
+                        <p class="slide-subtitle">Up to 80% Off on Laptops, Headphones, Smartwatches & Cameras</p>
+                        <button class="slide-btn" onclick="scrollToSection('electronics-section')">SHOP NOW</button>
+                    </div>
+                    <div class="slide-graphic">🎧</div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="banner-slide">
+                    <div class="slide-info">
+                        <span class="slide-tag">FLAGSHIP MOBILIFEST</span>
+                        <h2 class="slide-title">Next-Gen 5G Smartphones</h2>
+                        <p class="slide-subtitle">Extra ₹5,000 Off on Exchange + No Cost EMI up to 12 Months</p>
+                        <button class="slide-btn" onclick="scrollToSection('mobiles-section')">EXPLORE DEALS</button>
+                    </div>
+                    <div class="slide-graphic">📱</div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="banner-slide">
+                    <div class="slide-info">
+                        <span class="slide-tag">FASHION GRAND SALE</span>
+                        <h2 class="slide-title">Min 60% Off on Top Brands</h2>
+                        <p class="slide-subtitle">Trendy Footwear, Denim Jackets, Accessories & Smart Bags</p>
+                        <button class="slide-btn" onclick="scrollToSection('fashion-section')">GRAB NOW</button>
+                    </div>
+                    <div class="slide-graphic">👟</div>
+                </div>
+
+                <!-- Slider Arrows -->
+                <div class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></div>
+                <div class="slider-arrow next" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></div>
+            </div>
+        </section>
+
+        <!-- Section 1: Best of Electronics -->
+        <section class="product-section" id="electronics-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h3 class="section-heading">Best of Electronics</h3>
+                    <span class="section-subheading">Devices and accessories crafted for maximum performance</span>
+                </div>
+                <button class="view-all-btn">VIEW ALL</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <article class="product-card" data-category="electronics" data-name="Noise Pulse 2 Max Smartwatch">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=80&fit=crop" alt="Noise Pulse 2 Max Smartwatch">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Noise Pulse 2 Max 1.85" Display Smartwatch with BT Calling</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.4 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(12,450)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹1,299</span>
+                            <span class="original-price">₹5,999</span>
+                            <span class="discount-percent">78% off</span>
+                        </div>
+                        <span class="offer-tag">Bank Offer 10% Off</span>
+                        <button class="add-cart-btn" onclick="addToCart('Noise Pulse 2 Max Smartwatch', 1299)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="product-card" data-category="electronics" data-name="Sony WH-1000XM5 Wireless Headphones">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80&fit=crop" alt="Sony WH-1000XM5 Headphones">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Sony WH-1000XM5 Premium Active Noise Cancelling Headphones</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.8 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(8,920)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹24,990</span>
+                            <span class="original-price">₹34,990</span>
+                            <span class="discount-percent">28% off</span>
+                        </div>
+                        <span class="offer-tag">Free Express Delivery</span>
+                        <button class="add-cart-btn" onclick="addToCart('Sony WH-1000XM5 Headphones', 24990)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="product-card" data-category="electronics" data-name="Canon EOS R50 Mirrorless Camera">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80&fit=crop" alt="Canon EOS R50 Camera">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Canon EOS R50 24.2 MP 4K Mirrorless Camera (18-45mm Lens)</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.6 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(3,120)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹54,990</span>
+                            <span class="original-price">₹65,995</span>
+                            <span class="discount-percent">16% off</span>
+                        </div>
+                        <span class="offer-tag">No Cost EMI Available</span>
+                        <button class="add-cart-btn" onclick="addToCart('Canon EOS R50 Camera', 54990)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="product-card" data-category="electronics" data-name="ASUS ROG Strix Gaming Laptop">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&q=80&fit=crop" alt="ASUS ROG Gaming Laptop">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">ASUS ROG Strix i7 13th Gen (16GB/1TB SSD/RTX 4060)</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.7 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(5,410)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹89,990</span>
+                            <span class="original-price">₹1,14,990</span>
+                            <span class="discount-percent">21% off</span>
+                        </div>
+                        <span class="offer-tag">Exchange Bonus ₹10,000</span>
+                        <button class="add-cart-btn" onclick="addToCart('ASUS ROG Gaming Laptop', 89990)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Product 5 -->
+                <article class="product-card" data-category="electronics" data-name="Marshall Emberton II Speaker">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&q=80&fit=crop" alt="Marshall Emberton Speaker">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Marshall Emberton II 30W Portable Bluetooth Speaker</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.5 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(4,190)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹11,999</span>
+                            <span class="original-price">₹17,999</span>
+                            <span class="discount-percent">33% off</span>
+                        </div>
+                        <span class="offer-tag">Special Festival Price</span>
+                        <button class="add-cart-btn" onclick="addToCart('Marshall Emberton II Speaker', 11999)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 2: Top Deals on Smartphones -->
+        <section class="product-section" id="mobiles-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h3 class="section-heading">Top Deals on Smartphones</h3>
+                    <span class="section-subheading">Latest flagship performance, camera powerhouses & 5G connectivity</span>
+                </div>
+                <button class="view-all-btn">VIEW ALL</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Mobile 1 -->
+                <article class="product-card" data-category="mobile" data-name="Apple iPhone 15 Pro Max">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&q=80&fit=crop" alt="Apple iPhone 15 Pro Max">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Apple iPhone 15 Pro Max (256 GB) - Natural Titanium</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.9 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(18,940)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹1,34,900</span>
+                            <span class="original-price">₹1,59,900</span>
+                            <span class="discount-percent">15% off</span>
+                        </div>
+                        <span class="offer-tag">HDFC Bank Discount ₹5,000</span>
+                        <button class="add-cart-btn" onclick="addToCart('iPhone 15 Pro Max', 134900)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Mobile 2 -->
+                <article class="product-card" data-category="mobile" data-name="Samsung Galaxy S24 Ultra 5G">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=80&fit=crop" alt="Samsung Galaxy S24 Ultra">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Samsung Galaxy S24 Ultra 5G (Titanium Gray, 512GB)</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.8 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(14,210)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹1,29,999</span>
+                            <span class="original-price">₹1,44,999</span>
+                            <span class="discount-percent">10% off</span>
+                        </div>
+                        <span class="offer-tag">Free Galaxy Watch Included</span>
+                        <button class="add-cart-btn" onclick="addToCart('Samsung Galaxy S24 Ultra', 129999)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Mobile 3 -->
+                <article class="product-card" data-category="mobile" data-name="OnePlus 12 5G">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80&fit=crop" alt="OnePlus 12 5G">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">OnePlus 12 5G (Silky Black, 16GB RAM, 512GB Storage)</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.6 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(9,830)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹64,999</span>
+                            <span class="original-price">₹69,999</span>
+                            <span class="discount-percent">7% off</span>
+                        </div>
+                        <span class="offer-tag">Instant Cashback ₹3,000</span>
+                        <button class="add-cart-btn" onclick="addToCart('OnePlus 12 5G', 64999)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Mobile 4 -->
+                <article class="product-card" data-category="mobile" data-name="Google Pixel 8 Pro">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=600&q=80&fit=crop" alt="Google Pixel 8 Pro">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Google Pixel 8 Pro (Bay Blue, 128GB) Tensor G3 Processor</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.5 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(6,420)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹79,999</span>
+                            <span class="original-price">₹1,06,999</span>
+                            <span class="discount-percent">25% off</span>
+                        </div>
+                        <span class="offer-tag">AI Camera Powered</span>
+                        <button class="add-cart-btn" onclick="addToCart('Google Pixel 8 Pro', 79999)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 3: Trending Fashion & Footwear -->
+        <section class="product-section" id="fashion-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h3 class="section-heading">Trending Fashion & Footwear</h3>
+                    <span class="section-subheading">Elevate your wardrobe with top international brands</span>
+                </div>
+                <button class="view-all-btn">VIEW ALL</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Fashion 1 -->
+                <article class="product-card" data-category="fashion" data-name="Nike Air Max Running Sneakers">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&fit=crop" alt="Nike Air Max Sneakers">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Nike Air Max Unisex Cushioned Athletic Running Shoes</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.7 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(11,280)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹4,495</span>
+                            <span class="original-price">₹8,995</span>
+                            <span class="discount-percent">50% off</span>
+                        </div>
+                        <span class="offer-tag">Best Seller</span>
+                        <button class="add-cart-btn" onclick="addToCart('Nike Air Max Sneakers', 4495)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Fashion 2 -->
+                <article class="product-card" data-category="fashion" data-name="Levi's Men's Slim Fit Denim Jacket">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&q=80&fit=crop" alt="Levi's Denim Jacket">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Levi's Men's Trucker Slim Fit Classic Denim Jacket</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.6 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(7,640)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹2,399</span>
+                            <span class="original-price">₹5,999</span>
+                            <span class="discount-percent">60% off</span>
+                        </div>
+                        <span class="offer-tag">Special Price Deal</span>
+                        <button class="add-cart-btn" onclick="addToCart('Levi\'s Denim Jacket', 2399)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Fashion 3 -->
+                <article class="product-card" data-category="fashion" data-name="Fossil Gen 6 Touchscreen Watch">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80&fit=crop" alt="Fossil Gen 6 Watch">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Fossil Gen 6 Stainless Steel Touchscreen Smartwatch</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.5 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(5,190)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹9,995</span>
+                            <span class="original-price">₹24,995</span>
+                            <span class="discount-percent">60% off</span>
+                        </div>
+                        <span class="offer-tag">Limited Stock</span>
+                        <button class="add-cart-btn" onclick="addToCart('Fossil Gen 6 Watch', 9995)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Fashion 4 -->
+                <article class="product-card" data-category="fashion" data-name="Ray-Ban Aviator Sunglasses">
+                    <i class="fa-regular fa-heart wishlist-icon" onclick="toggleWishlist(this)"></i>
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80&fit=crop" alt="Ray-Ban Sunglasses">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Classic Gold Frame Aviator Gradient Sunglasses</h4>
+                        <div class="rating-assured-row">
+                            <span class="rating-badge">4.8 <i class="fa-solid fa-star"></i></span>
+                            <span class="rating-count">(8,350)</span>
+                            <span class="plus-text" style="font-size: 0.75rem; font-weight:700;">✦ Assured</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="current-price">₹5,490</span>
+                            <span class="original-price">₹9,990</span>
+                            <span class="discount-percent">45% off</span>
+                        </div>
+                        <span class="offer-tag">100% UV Protection</span>
+                        <button class="add-cart-btn" onclick="addToCart('Ray-Ban Aviator Sunglasses', 5490)">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification Element -->
+    <div id="toastNotification" class="toast-notification">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toastMessage">Item successfully added to your cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h4>ABOUT</h4>
+                    <ul>
+                        <li><a href="#about">Contact Us</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#stories">Flipkart Stories</a></li>
+                        <li><a href="#press">Press Releases</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>HELP</h4>
+                    <ul>
+                        <li><a href="#payments">Payments</a></li>
+                        <li><a href="#shipping">Shipping</a></li>
+                        <li><a href="#cancellation">Cancellation & Returns</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#infringement">Report Infringement</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>CONSUMER POLICY</h4>
+                    <ul>
+                        <li><a href="#return">Cancellation & Returns</a></li>
+                        <li><a href="#terms">Terms Of Use</a></li>
+                        <li><a href="#security">Security</a></li>
+                        <li><a href="#privacy">Privacy</a></li>
+                        <li><a href="#sitemap">Sitemap</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>SOCIAL</h4>
+                    <ul>
+                        <li><a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                        <li><a href="https://twitter.com" target="_blank"><i class="fa-brands fa-x-twitter"></i> Twitter</a></li>
+                        <li><a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                        <li><a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Registered Office Address:</h4>
+                    <p class="footer-address">
+                        Flipkart Internet Private Limited,<br>
+                        Buildings Alyssa, Begonia & Clove Embassy Tech Village,<br>
+                        Outer Ring Road, Devarabeesanahalli Village,<br>
+                        Bengaluru, 560103, Karnataka, India
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-features">
+                    <span class="feature-item"><i class="fa-solid fa-store"></i> Become a Seller</span>
+                    <span class="feature-item"><i class="fa-solid fa-rectangle-ad"></i> Advertise</span>
+                    <span class="feature-item"><i class="fa-solid fa-gift"></i> Gift Cards</span>
+                    <span class="feature-item"><i class="fa-solid fa-circle-question"></i> Help Center</span>
+                </div>
+                <p>&copy; 2026 Flipkart Clone Mini App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Cart Counter Logic
+        let cartCount = 0;
+        
+        function addToCart(productName, price) {
+            cartCount++;
+            document.getElementById('cartCount').innerText = cartCount;
+            showToast(`${productName} added to Flipkart Cart!`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function toggleWishlist(element) {
+            element.classList.toggle('fa-regular');
+            element.classList.toggle('fa-solid');
+            element.classList.toggle('active');
+            if(element.classList.contains('active')) {
+                showToast('Item saved to your Wishlist!');
+            }
+        }
+
+        // Search Filter Logic
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Category Filter Logic
+        function filterByCategory(category) {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Banner Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Auto Play Banner Slider every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openLoginModal() {
+            showToast('Login system ready. Enter credentials to proceed!');
+        }
+    </script>
+
+</body>
+</html>
